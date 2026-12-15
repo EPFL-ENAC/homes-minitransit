@@ -41,3 +41,7 @@ skip = 'uv.lock'
 
 [tool.uv.sources]
 mini-transit-simulation = { git = "https://github.com/EPFL-HOMES/mini-transit.git", rev="main" }
+
+[tool.uv]
+# mini-transit-simulation pins geopandas 0.14.4, which has CVE-2025-69662.
+override-dependencies = ["geopandas>=1.1.2"]
